@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Transaction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h1>Edit Transaction ✏️</h1>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Title</label>
+
+            <input
+                type="text"
+                name="title"
+                value="{{ transaction.title }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Amount</label>
+
+            <input
+                type="number"
+                step="0.01"
+                name="amount"
+                value="{{ transaction.amount }}"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+
+            <select name="category" required>
+
+                <option value="Food"
+                {% if transaction.category=="Food" %}selected{% endif %}>
+                Food
+                </option>
+
+                <option value="Transport"
+                {% if transaction.category=="Transport" %}selected{% endif %}>
+                Transport
+                </option>
+
+                <option value="Shopping"
+                {% if transaction.category=="Shopping" %}selected{% endif %}>
+                Shopping
+                </option>
+
+                <option value="Bills"
+                {% if transaction.category=="Bills" %}selected{% endif %}>
+                Bills
+                </option>
+
+                <option value="Education"
+                {% if transaction.category=="Education" %}selected{% endif %}>
+                Education
+                </option>
+
+                <option value="Entertainment"
+                {% if transaction.category=="Entertainment" %}selected{% endif %}>
+                Entertainment
+                </option>
+
+                <option value="Other"
+                {% if transaction.category=="Other" %}selected{% endif %}>
+                Other
+                </option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Type</label>
+
+            <select name="type" required>
+
+                <option value="Income"
+                {% if transaction.type=="Income" %}selected{% endif %}>
+                Income
+                </option>
+
+                <option value="Expense"
+                {% if transaction.type=="Expense" %}selected{% endif %}>
+                Expense
+                </option>
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Date</label>
+
+            <input
+                type="date"
+                name="date"
+                value="{{ transaction.date }}"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Update Transaction
+        </button>
+
+        <a href="/" class="back-btn">
+            Back Dashboard
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

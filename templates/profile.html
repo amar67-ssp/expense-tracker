@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <div class="profile-avatar">
+                {{ user.username[0].upper() }}
+            </div>
+
+            <h1>{{ user.username }}</h1>
+
+            <p>
+                Expense Tracker User
+            </p>
+
+        </div>
+
+        <div class="profile-info">
+
+            <div class="info-box">
+                <h3>User ID</h3>
+                <p>{{ user.id }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Username</h3>
+                <p>{{ user.username }}</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Email</h3>
+                <p>{{ user.email }}</p>
+            </div>
+
+        </div>
+
+        <div class="profile-buttons">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="back-btn">
+               Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-btn">
+               Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <a href="{{ url_for('profile') }}"
+     class="add-btn">
+     👤 Profile
+    </a>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+        <h1>💸 Expense Tracker</h1>
+
+        <a href="{{ url_for('add_transaction') }}" class="add-btn">
+            + Add Transaction
+        </a>
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="cards">
+
+        <div class="card balance-card">
+            <h3>Balance</h3>
+            <h2>₹{{ "%.2f"|format(balance) }}</h2>
+        </div>
+
+        <div class="card income-card">
+            <h3>Income</h3>
+            <h2>₹{{ "%.2f"|format(total_income) }}</h2>
+        </div>
+
+        <div class="card expense-card">
+            <h3>Expenses</h3>
+            <h2>₹{{ "%.2f"|format(total_expense) }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="charts">
+
+        <div class="chart-card">
+            <h3>Expense Distribution</h3>
+
+            {% if transactions %}
+                <img
+                    src="{{ url_for('static', filename='charts/pie_chart.png') }}"
+                    alt="Pie Chart"
+                >
+            {% else %}
+                <p>No Data Available</p>
+            {% endif %}
+        </div>
+
+        <div class="chart-card">
+            <h3>Expense Trend</h3>
+
+            {% if transactions %}
+                <img
+                    src="{{ url_for('static', filename='charts/line_chart.png') }}"
+                    alt="Line Chart"
+                >
+            {% else %}
+                <p>No Data Available</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Transactions Table -->
+
+    <div class="table-section">
+
+        <h2>Recent Transactions</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>{{ transaction.id }}</td>
+
+                    <td>{{ transaction.title }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(transaction.amount) }}
+                    </td>
+
+                    <td>{{ transaction.category }}</td>
+
+                    <td>
+
+                        {% if transaction.type == "Income" %}
+                            <span class="income-badge">
+                                Income
+                            </span>
+                        {% else %}
+                            <span class="expense-badge">
+                                Expense
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ transaction.date }}</td>
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('edit_transaction', id=transaction.id) }}"
+                            class="edit-btn"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{{ url_for('delete_transaction', id=transaction.id) }}"
+                            class="delete-btn"
+                            onclick="return confirm('Delete Transaction?')"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

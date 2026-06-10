@@ -1,0 +1,5 @@
+id,title,amount,category,type,date
+2,salary,250.0,Other,Income,2026-06-09
+3,breakfast,100.0,Food,Expense,2026-06-09
+5,transport,102.0,Transport,Expense,2026-06-09
+7,salary,200.0,Income,Income,2026-06-09
